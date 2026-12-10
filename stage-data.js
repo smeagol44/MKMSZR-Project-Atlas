@@ -1,7 +1,7 @@
-// Targeted November refresh. Unchanged records retain the previous Atlas evidence base.
+// December 10 refresh (Randomizer PRs #204–241). Unchanged records retain the previous Atlas evidence base.
 window.MKMSZ_STAGE_DATA = {
-  "snapshot": "2026-11-11",
-  "sourceCommit": "7e86e4009cfac206a3c736e29bf4c7b5de6b4a6f",
+  "snapshot": "2026-12-10",
+  "sourceCommit": "40963364ba6ec02e03408f50f171651daf2253db",
   "stages": [
     {
       "name": "Temple",
@@ -271,7 +271,8 @@ window.MKMSZ_STAGE_DATA = {
         "Superseded correction: file 0x88 is MONK1 fighter data, not the Earth ordinary-pickup visual catalog. The old Atlas mapping to 0x88 is rejected.",
         "Runtime-confirmed v38: all three real Earth key visuals from file 0x30 rendered correctly in TEST LAB through the destination-native Fire architecture, and the tested key awarded correctly.",
         "Runtime-confirmed: the all-eight-stage persistence validation collected/restored a representative Earth ordinary pickup. The 20 Earth records have not been individually exhausted one by one in runtime testing.",
-        "Earth's three stage key pickups use stage-qualified overlay callback VA 0x802F52B0; this address is Earth-overlay evidence, not a globally resident callback identity."
+        "Earth's three stage key pickups use stage-qualified overlay callback VA 0x802F52B0; this address is Earth-overlay evidence, not a globally resident callback identity.",
+        "Static-confirmed (2026-12-09, owner save state): the flying monks are the type-0x19 actors of 0x802EDF50. Only the player's Ice Blast strike record reaches them, and it kills only while a monk appears or disappears; in flight a hit is shrugged off and the health reset."
       ],
       "notes": [
         "Earth ordinary-pickup resources are sourced from global file 0x30, published through 0x802F82B8; file 0x88 is protected as separate MONK1 fighter data.",
@@ -296,7 +297,8 @@ window.MKMSZ_STAGE_DATA = {
       "constraints": [
         "Only Earth Square creates the currently identified pickup-time checkpoint selector step; other key parameters update distinct live overlay state.",
         "The Square-only checkpoint suppression candidate remains static-confirmed / runtime pending.",
-        "Do not reuse file 0x88 for pickup-resource reasoning."
+        "Do not reuse file 0x88 for pickup-resource reasoning.",
+        "Flying monks: Cryo Overdrive monk proof v02 lets any player hit count inside the stock appear/disappear window (runtime Pending); v01's in-flight kills were Rejected by the owner."
       ],
       "badges": [
         "20 pickups",
@@ -627,6 +629,6 @@ window.MKMSZ_STAGE_DATA = {
     }
   ],
   "recordAuditBaseCommit": "52139f021212c94bb483cc6ec1a6cecda5c94fa1",
-  "refreshScope": "Targeted canonical refresh on 2026-10-10; unchanged older records retain their original audit base. Not an exhaustive re-audit of every interval or feature.",
-  "previousSnapshotCommit": "a8601aac6de0ad2f1db1a86c868242902cbab850"
+  "refreshScope": "Refresh on 2026-12-10 from Randomizer PRs #204–241 and Ghidra PRs #14–15. Records touched by those PRs were re-read against the Wiki at the pinned commit; unchanged older records retain their original audit base.",
+  "previousSnapshotCommit": "7e86e4009cfac206a3c736e29bf4c7b5de6b4a6f"
 };

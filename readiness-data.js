@@ -1,8 +1,9 @@
 // Atlas qualitative ratings. Each row has 40 units. Findings name a subset of those units.
 window.MKMSZ_READINESS_DATA = {
   "snapshot": "2026-11-11",
-  "wikiCommit": "7e86e4009cfac206a3c736e29bf4c7b5de6b4a6f",
-  "ghidraCommit": "8d73880ea5feb5838460f9df67c1e8f5527028b8",
+  "wikiCommit": "40963364ba6ec02e03408f50f171651daf2253db",
+  "findingsRefreshed": "2026-12-10",
+  "ghidraCommit": "aaa499ccaf1d5d08260750571aeffdb4288508cf",
   "previousTotals": {"g":121,"y":149,"b":330},
   "rows": [
     {
@@ -97,7 +98,9 @@ window.MKMSZ_READINESS_DATA = {
         ["y","Cross-stage resource planner","global-v2 resource materialization","The planner is integrated into the 85-check global pipeline with destination-native resource plans, eight appended 1 MiB stage slots, external-to-embedded translation, key masking, and destination wrappers. Full eight-stage/full-seed runtime coverage remains pending."],
         ["y","Arena lifetime / budget","16 KiB MKMSZR reservation","The 16 KiB arena-floor reservation is runtime-confirmed across all eight safe stages and allocator bounds are enforced, but whole-engine allocation behavior is not decompiled."],
         ["y","Foreign key resources","cross-stage items","Fire → Wind Circle v02 confirms masking/reveal/use/re-masking. The production materializer now separates logical key awards from destination-owned Wind/Water/Earth/Fire/Prison state and Bridge/Fortress activation gates; exhaustive runtime coverage remains pending."],
-        ["g","Inventory HUD generated assets","0x01800000..0x01815200","Portrait atlas, relocated common image-package capacity, and fixed HUD data block have explicit generated-output ownership and bounded load/size contracts."]
+        ["g","Inventory HUD generated assets","0x01800000..0x01815200","Portrait atlas, relocated common image-package capacity, and fixed HUD data block have explicit generated-output ownership and bounded load/size contracts."],
+        ["y","Stage geometry files","files 0x2C … 0x86 (Temple 0x65)","Each stage's image bank is followed by a geometry file (magic 0x00112233): solid blocks, floors, ropes and two box tables in world units shared with item positions. Floors and walls decode cleanly; doors and Wind's depths are open.","Data-Structures-and-Encodings.md#stage-geometry-file-minimap-investigation-2026-11-30","Static-confirmed; minimap built from it is Runtime-confirmed bounded"],
+        ["y","Product fighter-file budget","file 0x87 · stage arena","The stage arena is an unchecked bump allocator, so product fighter files are capped at the stock size 0x459E0. The Pause Controller Pak stack and the rich Inventory's first 0x1200-byte allocation also assume free tail space.","Memory-and-Allocation-Map.md","Static-confirmed"]
       ]
     },
     {
@@ -116,7 +119,8 @@ window.MKMSZ_READINESS_DATA = {
         ["g","Native GAME SETTINGS reuse","0x800766BC / v02 control suite","The shared builder integrates TURN, ATTACK, SPECIALS, JUMP, RUN, EXIT, with CLASSIC / MODERN Attack and Specials, DPAD / BUTTON Jump, and HOLD / AUTO Run. The v02 composition is runtime-confirmed on the tested route."],
         ["g","Native Inventory HUD","v21 / 0x800742B8..0x800743A8","Colored STG# credentials, real titles, streamed portraits, STG CHECKS KEYS, REQUIRED POWERS X/Y, XX/85, and ordinary-row font/palette forwarding are Runtime-confirmed on the bounded TEST LAB route."],
         ["b","General renderer architecture","graphics engine","No comprehensive reconstruction of render queues/material state/frame composition yet."],
-        ["y","Dynamic texture slots and upload capacity","0x8001C2B4 / 0x8001C424 / 0x800185B8","The slot has backing dimensions separate from current image dimensions. Uploads can overrun the backing slot, as observed with Sektor's rope companion. The downstream ownership of the slot height field is only partly cataloged.","Data-Structures-and-Encodings.md#dynamic-gameplay-texture-slot-record","Static-confirmed fields; bounded runtime overflow evidence","2026-11-11","y"]
+        ["y","Dynamic texture slots and upload capacity","0x8001C2B4 / 0x8001C424 / 0x800185B8","The slot has backing dimensions separate from current image dimensions. Uploads can overrun the backing slot, as observed with Sektor's rope companion. The downstream ownership of the slot height field is only partly cataloged.","Data-Structures-and-Encodings.md#dynamic-gameplay-texture-slot-record","Static-confirmed fields; bounded runtime overflow evidence","2026-11-11","y"],
+        ["y","Dynamic texture storage top","0x80400000 · 0x8001C43C / 0x8001CA4C","The storage-top constant has exactly two uses (slot release and slot-table reset); lowering both reserves the top of RDRAM for the minimap block.","Memory-and-Allocation-Map.md","Runtime-confirmed bounded (minimap, owner 2026-12-01)"]
       ]
     },
     {
@@ -174,7 +178,8 @@ window.MKMSZ_READINESS_DATA = {
         ["b","Collision engine","combat collision","No complete hitbox/hurtbox/collision-system decompilation exists."],
         ["b","Damage resolution","combat core","Damage calculation and resolution are not comprehensively reconstructed."],
         ["b","Victim reaction state machine","combat reactions","Player-victim grab/throw and broader reaction families remain incomplete."],
-        ["y","Native enemy-projectile path used by the player","Type 4 projectile / Reptile forceball v06–v07","The owner tested a Reptile forceball launched by Sub-Zero through the native enemy-projectile path. The data-driven backend rebuilt the proof byte for byte. Wider collision and reaction behavior remains partial.","Fighter-Recompiler-Components.md#generic-projectile-lowering","Bounded runtime proof; byte-identical backend rebuild","2026-11-11","y"]
+        ["y","Native enemy-projectile path used by the player","Type 4 projectile / Reptile forceball v06–v07","The owner tested a Reptile forceball launched by Sub-Zero through the native enemy-projectile path. The data-driven backend rebuilt the proof byte for byte. Wider collision and reaction behavior remains partial.","Fighter-Recompiler-Components.md#generic-projectile-lowering","Bounded runtime proof; byte-identical backend rebuild","2026-11-11","y"],
+        ["y","Knockdown entry offsets","0x8003636C / 0x8004F188 / 0x80036310 / 0x80036644 / 0x800699DC","Five host paths re-select the knockdown and move the script cursor by constants that assume Sub-Zero's layout. One path's caller is not traced.","MKT-Adapter-Primitives.md","Static-confirmed; runtime Pending"]
       ]
     },
     {
@@ -201,7 +206,8 @@ window.MKMSZ_READINESS_DATA = {
         ["y","Enemy type contracts","resource + descriptor","Some construction dependencies are known."],
         ["b","Enemy decision logic","AI","No broad function-level reconstruction of AI decision trees/state machines."],
         ["b","Enemy navigation / pursuit","AI movement","Behavior is observed, while internals remain largely unmapped."],
-        ["b","Death / despawn presentation","enemy lifecycle","Known missing compatibility dependency in the imported-monk proof."]
+        ["b","Death / despawn presentation","enemy lifecycle","Known missing compatibility dependency in the imported-monk proof."],
+        ["y","Earth flying monks","Earth 0x802EDF50 / 0x802ED7A4 / 0x802EDCB8 / 0x802ED364","Type-0x19 actors. The flight tick resets health and spawns a deflect process unless health is 0xA6, so only the Ice Blast record kills them, and only while they appear or disappear.","Stage-Catalog-Earth.md","Static-confirmed (owner save state)"]
       ]
     },
     {
@@ -228,7 +234,8 @@ window.MKMSZ_READINESS_DATA = {
         ["g","Donor SFX translation","MKT → MKMSZ audio","Dedicated donor playback is Runtime-confirmed for Toasty and both Temple intro positions. Temple keeps descriptors 0x41/0x42/0x43 stock, edits only events 123/124/125, and uses isolated host 486→329→319; the rejected 0x20A route remains stock for Bridge/Prison audio."],
         ["b","Music sequencer","music engine","No comprehensive music-system reconstruction is documented."],
         ["b","Sound-bank loader/editor","audio system","Only selected playback/bank paths are understood."],
-        ["g","AI FIFO enqueue and PCM sizing","0x8007D4A8 / 0x8008A500 / ROM 0x1F54","The prior buffer is submitted first. A full two-slot FIFO rejects it, then head-only AI_LEN feedback plus the boot reserve sizes the next buffer. The guarded 320→272 reserve change passed the bounded vanilla speed-up comparison. The source of occasional pops remains open.","Sounds-and-Music.md#vanilla-audio-fifo-speed-up--root-cause-and-fix-2026-11-06","Static-confirmed enqueue and sizing; bounded runtime comparison","2026-11-11","y"]
+        ["g","AI FIFO enqueue and PCM sizing","0x8007D4A8 / 0x8008A500 / ROM 0x1F54","The prior buffer is submitted first. A full two-slot FIFO rejects it, then head-only AI_LEN feedback plus the boot reserve sizes the next buffer. The guarded 320→272 reserve change passed the bounded vanilla speed-up comparison. The source of occasional pops remains open.","Sounds-and-Music.md#vanilla-audio-fifo-speed-up--root-cause-and-fix-2026-11-06","Static-confirmed enqueue and sizing; bounded runtime comparison","2026-11-11","y"],
+        ["y","Audio heap after boot","0x802ECCB0 · 0x80088DF0","A 16-byte-aligned bump allocator used only at boot; about 0x820 bytes stay free on every stage, enough for about five extra sound chains per build.","Sounds-and-Music.md#growing-the-sound-bank-research-2026-11-27","Static-confirmed; measured on an owner save state"]
       ]
     },
     {

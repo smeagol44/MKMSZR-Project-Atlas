@@ -46,13 +46,13 @@
 .mem-toolbar{grid-template-columns:190px minmax(240px,1fr) auto auto}.patch-toggle{display:flex!important;align-items:center!important;gap:8px!important;align-self:end;height:42px;border:1px solid #343e48;border-radius:9px;padding:0 10px!important;color:#c7d1db!important;background:#0e1216}.patch-toggle input{height:auto!important;margin:0;accent-color:#fff}.patch-mark{position:absolute;width:9px;height:9px;border:1px solid #fff;transform:rotate(45deg);z-index:7;cursor:pointer;padding:0}.patch-mark.prod{background:#38bdf8}.patch-mark.proof{background:#f472b6}.patch-mark:hover{transform:rotate(45deg) scale(1.35)}.patch-legend{font-size:10px;color:#8f9ba7;margin:6px 0 0}.patch-legend i{display:inline-block;width:8px;height:8px;transform:rotate(45deg);margin:0 5px 0 12px;border:1px solid #fff}.patch-legend i:first-child{margin-left:0}.patch-legend .prod{background:#38bdf8}.patch-legend .proof{background:#f472b6}
 @media(max-width:820px){.mem-stats,.board-stats,.compat-stats,.stage-stats{grid-template-columns:1fr 1fr}.mem-toolbar,.board-toolbar,.compat-toolbar{grid-template-columns:1fr}.mem-detail .meta,.stage-detail-grid{grid-template-columns:1fr}}
 @media(max-width:430px){.mem-stats,.board-stats,.compat-stats,.stage-stats{grid-template-columns:1fr}}
-</style><link rel="stylesheet" href="atlas.css?v=20261111b"></head><body><main class="wrap">
+</style><link rel="stylesheet" href="atlas.css?v=20261210b"></head><body><main class="wrap">
 <header class="hero">
   <div>
     <p class="ey">Mortal Kombat Mythologies: Sub-Zero · N64 USA Rev. 0</p>
     <h1>MKMSZR Project Atlas</h1>
   </div>
-  <a class="snapshot-link" href="https://github.com/smeagol44/MKMSZ-Randomizer/blob/main/wiki/Project-Status.md">November 11, 2026 snapshot ↗</a>
+  <a class="snapshot-link" href="https://github.com/smeagol44/MKMSZ-Randomizer/blob/main/wiki/Project-Status.md">December 10, 2026 snapshot ↗</a>
 </header>
 <nav class="tabs" aria-label="Atlas views">
   <a class="tab active" href="#features" data-view="features" aria-current="page">Features</a>
@@ -201,7 +201,7 @@
 <section class="card mem-list"><div class="mem-list-head"><div><p class="ey">Exact bounded records</p><h2>RDRAM ownership & patch sites</h2></div><p class="hint">Physical records only; display aliases never add capacity.</p></div><div id="rdram-records" class="mem-records"></div></section>
 </section>
 <footer><span>MKMSZR Project Atlas · derivative visualization of the canonical MKMSZR Wiki.</span><span class="byline">By Smeag</span></footer>
-</main><script src="memory-data.js?v=20261111"></script><script src="patch-data.js?v=20261111"></script><script src="stage-data.js?v=20261111"></script><script src="project-data.js?v=20261111"></script><script src="ghidra-data.js?v=20261111"></script><script src="readiness-data.js?v=20261111"></script><script>
+</main><script src="memory-data.js?v=20261210"></script><script src="patch-data.js?v=20261210"></script><script src="stage-data.js?v=20261210"></script><script src="project-data.js?v=20261210"></script><script src="ghidra-data.js?v=20261210"></script><script src="readiness-data.js?v=20261210"></script><script>
 const readinessTotals = window.MKMSZ_READINESS_DATA.rows.reduce((totals, {counts}) => {
   totals.g += counts.g;
   totals.y += counts.y;
@@ -509,6 +509,8 @@ function renderCapacityFocus(key,space){
     const controls=space.records.find(r=>r.id==="rdram.production.controls_extension");
     const temple=space.records.find(r=>r.id==="rdram.production.temple_special_check");
     const keyMap=space.records.find(r=>r.id==="rdram.production.key_stage_table");
+    const manaCounter=space.records.find(r=>r.id==="rdram.production.mana_counter");
+    const manaModule=space.records.find(r=>r.id==="rdram.production.mana_upgrade");
     const sektorLoader=space.records.find(r=>r.id==="rdram.conditional.sektor_fixed_loader");
     const lifecycle=space.records.find(r=>r.id==="rdram.production.lifecycle_v06");
     const module=space.records.find(r=>r.id==="rdram.production.toasty_module");
@@ -527,8 +529,6 @@ function renderCapacityFocus(key,space){
     }):[];
     const reserved=(id,a,b,owner)=>({id,start:a,end:b,range:"["+memFmt(a)+", "+memFmt(b)+")",class:"production",owner,scope:"MKMSZR expansion pool",lifecycle:"build-time reservation",evidence:"production reservation",production_safe:"conditional",reference:"Memory-and-Allocation-Map.md",notes:"Reserved for MKMSZR, not generic confirmed-free memory."});
     const turnGap=turn&&controls&&reserved("capacity-turn-gap",turn.end,controls.start,"Reserved TURN-to-controls alignment");
-    const templeGap=reserved("capacity-controls-temple-gap",controls.end,temple.start,"Reserved controls-to-Temple gap");
-    const lifecycleGap=reserved("capacity-key-lifecycle-gap",keyMap.end,lifecycle.start,"Reserved key-map-to-lifecycle gap");
     const toastyGap=lifecycle&&module&&reserved("capacity-lifecycle-toasty-gap",lifecycle.end,module.start,"Reserved lifecycle-to-Toasty alignment");
     const moduleProgressionGap=module&&progression&&reserved("capacity-toasty-progression-gap",module.end,progression.start,"Reserved Toasty-to-progression alignment");
     const legendAlignment=reserved("capacity-switch-legend",inventorySwitch.end,inventoryLegend.start,"Reserved switch-to-legend alignment");
@@ -539,10 +539,10 @@ function renderCapacityFocus(key,space){
       turn&&{record:turn,title:"TURN control module",tone:"mandatory",description:"Always present in the current build"},
       turnGap&&{record:turnGap,title:"TURN alignment",tone:"reserved",description:"Reserved between TURN and modern controls"},
       ...controlParts,
-      {record:templeGap,title:"Controls-to-Temple gap",tone:"reserved",description:"Includes the former Rainbow wrapper"},
+      manaCounter&&{record:manaCounter,title:"Mana spark counter",tone:"mandatory",description:"Spark count and marks palette, in the former Rainbow wrapper slot"},
       {record:temple,title:"Temple special check",tone:"mandatory",description:"Runtime-confirmed Temple re-entry/check helper"},
       {record:keyMap,title:"Key-to-stage map",tone:"mandatory",description:"Four-box key routing read through KSEG1"},
-      {record:lifecycleGap,title:"Reserved helper gap",tone:"reserved",description:"Reserved before the run lifecycle module"},
+      manaModule&&{record:manaModule,title:"Mana upgrade module",tone:"mandatory",description:"Ice-recharge upgrade and + marks beside the Ice bar"},
       {record:lifecycle,title:"Run lifecycle v07 transport",tone:"mandatory",description:"HP, lives, continues and Inventory lifecycle helper"},
       toastyGap&&{record:toastyGap,title:"Lifecycle alignment",tone:"reserved",description:"12-byte alignment before Toasty"},
       module&&{record:module,title:"Toasty CI4 module",tone:"optional",description:"Compact donor-backed CI4 module with native RLE decode"},
@@ -554,7 +554,7 @@ function renderCapacityFocus(key,space){
       {record:legendAlignment,title:"Legend alignment",tone:"reserved",description:"12 bytes between box switching and the legend"},
       inventoryLegend&&{record:inventoryLegend,title:"Native Inventory legend",tone:"mandatory",description:"Four-box control legend; six native panel tiles preserved"},
       {record:loaderAlignment,title:"Loader alignment",tone:"reserved",description:"10 bytes after the Inventory legend"},
-      {record:sektorLoader,title:"Sektor fixed loader",tone:"fighter",description:"Conditional on selecting Sektor"},
+      {record:sektorLoader,title:"Fighter fixed loader",tone:"fighter",description:"Conditional on choosing an imported fighter"},
       inventoryHudTail&&{record:inventoryHudTail,title:"Reserved pool tail",tone:"reserved",description:"Held for MKMSZR; no current fixed payload"}
     ].filter(Boolean);
     renderCapacityBreakdown(key,space,start,end,focus);
@@ -569,12 +569,12 @@ function renderCapacityFocus(key,space){
           legendUsed=inventoryLegend?inventoryLegend.end-inventoryLegend.start:0,
           inventoryHudUsed=inventoryHud?inventoryHud.end-inventoryHud.start:0,
           optionalUsed=(module?module.end-module.start:0)+progressionUsed+(sektorLoader.end-sektorLoader.start),
-          mandatoryExpansion=turnUsed+controlsUsed+templeUsed+(keyMap.end-keyMap.start)+lifecycleUsed+materializerUsed+inventoryHudUsed+switchUsed+legendUsed,
+          mandatoryExpansion=turnUsed+controlsUsed+templeUsed+(keyMap.end-keyMap.start)+(manaCounter?manaCounter.end-manaCounter.start:0)+(manaModule?manaModule.end-manaModule.start:0)+lifecycleUsed+materializerUsed+inventoryHudUsed+switchUsed+legendUsed,
           unused=pool-mandatoryExpansion-optionalUsed;
     document.querySelector("#rdram-capacity-note").innerHTML=
       '<div><b>16 KiB reserved</b><span>Full MKMSZR reservation below the stock arena floor.</span></div>'+
-      '<div><b>'+memBytes(0x400+mandatoryExpansion)+' always allocated</b><span>Fixed runtime plus TURN, modern controls, Temple helper, key map, lifecycle v07, global materializer, and Inventory modules.</span></div>'+
-      '<div><b>'+memBytes(optionalUsed)+' optional · '+memBytes(unused)+' still reserved</b><span>Maximum with Sektor, donor-backed Toasty and Power Upgrade presentation.</span></div>';
+      '<div><b>'+memBytes(0x400+mandatoryExpansion)+' always allocated</b><span>Fixed runtime plus TURN, modern controls, Mana upgrades, Temple helper, key map, lifecycle v07, global materializer, and Inventory modules.</span></div>'+
+      '<div><b>'+memBytes(optionalUsed)+' optional · '+memBytes(unused)+' still reserved</b><span>Maximum with an imported fighter, donor-backed Toasty and Power Upgrade presentation.</span></div>';
   }
 }
 function memRender(key){
@@ -619,4 +619,4 @@ const projectSource=document.createElement("p");projectSource.className="mem-sou
 const stageSource=document.createElement("p");stageSource.className="mem-source";stageSource.innerHTML='Stage-catalog targeted refresh: <code>'+stageData.sourceCommit.slice(0,12)+'</code> · eight canonical Stage-Catalog-* owners.';document.querySelector("#view-stages .view-header").appendChild(stageSource);
 
 
-</script><script src="atlas-ui.js?v=20261111"></script><script src="research-ui.js?v=20261111"></script><script src="readiness-ui.js?v=20261111"></script><script src="mkt-compat-ui.js?v=20261111"></script></body></html>
+</script><script src="atlas-ui.js?v=20261210"></script><script src="research-ui.js?v=20261210"></script><script src="readiness-ui.js?v=20261210"></script><script src="mkt-compat-ui.js?v=20261210"></script></body></html>

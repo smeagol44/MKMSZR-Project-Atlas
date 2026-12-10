@@ -209,7 +209,7 @@ new vm.Script(mktScript, { filename: "mkt-compat-ui.js" });
 new vm.Script(fs.readFileSync("atlas-ui.js", "utf8"), { filename: "atlas-ui.js" });
 const compat=project.compatibility;
 const canonicalStatuses=["established","covered","runtime","partial","pending","missing","rejected"];
-if (compat.length!==28 || project.compatibilityMilestones?.length!==4)
+if (compat.length!==28 || project.compatibilityMilestones?.length!==8)
   throw new Error("MKT compatibility and proof-milestone population drift");
 for (const row of compat) {
   if (!row.area || !row.capability || !row.donor || !row.target ||
@@ -221,22 +221,22 @@ if (new Set(compat.map(row=>row.area+"::"+row.capability)).size!==compat.length)
   throw new Error("Duplicate MKT capability");
 if (compat.filter(r=>r.status==="rejected").length!==2 ||
     compat.filter(r=>r.status==="runtime").length!==9 ||
-    compat.filter(r=>r.status==="missing").length!==2)
+    compat.filter(r=>r.status==="missing").length!==1)
   throw new Error("MKT evidence classes changed unexpectedly");
 for (const m of project.compatibilityMilestones) {
-  if (!/^v(62|75|87|89)$/.test(m.version) ||
+  if (!/^v\d+$/.test(m.version) || !m.fighter ||
       m.evidence!=="Runtime-confirmed bounded" || !m.detail || !m.title ||
       !/^[A-Za-z0-9-]+\.md$/.test(m.source))
     throw new Error("Invalid bounded MKT proof milestone");
 }
 const counts = {
-  Function: 182, Global: 65, "Code label": 3, "Overlay function": 14,
+  Function: 182, Global: 65, "Code label": 3, "Overlay function": 17,
   Bookmark: 106, Type: 12, "Typed data": 1, Comment: 233, "Overlay image": 8,
 };
 if (ghidra.sourceRepo !== "smeagol44/MKMSZ-Ghidra" ||
     ghidra.maintainerImport.exact !== 623 || ghidra.maintainerImport.checked !== 623 ||
     ghidra.maintainerImport.mismatches !== 0 ||
-    ghidra.records.length !== 624) throw new Error("Ghidra verified manifest snapshot is inconsistent");
+    ghidra.records.length !== 627) throw new Error("Ghidra verified manifest snapshot is inconsistent");
 for (const [cat,num] of Object.entries(counts)) {
   if (ghidra.navigationCounts[cat] !== num || ghidra.records.filter(r=>r.category===cat).length!==num)
     throw new Error("Ghidra metadata category drift: "+cat);
@@ -247,10 +247,10 @@ if (!ghidra.records.some(r=>r.category==="Typed data" && r.address==="0x800B0F68
       r.detail.includes("switch arm of 0x800304C0")))
   throw new Error("Ghidra stock-knowledge navigation regression");
 if (!html.includes('data-view="research"') || !html.includes('id="research-records"') ||
-    !html.includes('src="ghidra-data.js?v=20261111"') ||
-    !html.includes('src="research-ui.js?v=20261111"'))
+    !html.includes('src="ghidra-data.js?v=20261210"') ||
+    !html.includes('src="research-ui.js?v=20261210"'))
   throw new Error("Ghidra research page assets not wired up");
-if (!project.featureBoard.find(f=>f.name==="Randomizer HUD")?.detail.includes("default-on fix") ||
+if (!project.featureBoard.find(f=>f.name==="Randomizer HUD")?.detail.includes("Bridge") ||
     !project.featureBoard.find(f=>f.name==="Four Inventory Boxes")?.detail.includes("Left/Right"))
   throw new Error("Recent Inventory feature state absent");
 const inlineScripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
@@ -344,7 +344,7 @@ const carrier = romRecord("rom.conditional.sektor_file_and_samples");
 const loaderRom = romRecord("rom.conditional.sektor_fixed_loader");
 const loaderRam = rdramRecord("rdram.conditional.sektor_fixed_loader");
 if ([carrier, loaderRom, loaderRam].some(row => row.class !== "fighter-conditional") ||
-    carrier.start !== 0x1820000 || carrier.end !== 0x186E4C0 ||
+    carrier.start !== 0x1820000 || carrier.end !== 0x1880000 ||
     loaderRam.start !== 0x1B30F0 || loaderRam.end !== 0x1B3370 ||
     loaderRom.start - 0x1816000 !== loaderRam.start - 0x1AF820 ||
     loaderRom.end - loaderRom.start !== loaderRam.end - loaderRam.start ||

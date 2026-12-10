@@ -1,9 +1,9 @@
 // Selected metadata from pinned Ghidra manifests. Maintainer import audit is a separate historical snapshot.
 window.MKMSZ_GHIDRA_DATA = {
-  "snapshot": "2026-11-11",
+  "snapshot": "2026-12-10",
   "sourceRepo": "smeagol44/MKMSZ-Ghidra",
-  "sourceCommit": "8d73880ea5feb5838460f9df67c1e8f5527028b8",
-  "projectCommit": "7e86e4009cfac206a3c736e29bf4c7b5de6b4a6f",
+  "sourceCommit": "aaa499ccaf1d5d08260750571aeffdb4288508cf",
+  "projectCommit": "40963364ba6ec02e03408f50f171651daf2253db",
   "maintainerImport": {
     "date": "2026-10-09",
     "checked": 623,
@@ -24,7 +24,7 @@ window.MKMSZ_GHIDRA_DATA = {
     "Function": 182,
     "Global": 65,
     "Code label": 3,
-    "Overlay function": 14,
+    "Overlay function": 17,
     "Bookmark": 106,
     "Type": 12,
     "Typed data": 1,
@@ -42,6 +42,20 @@ window.MKMSZ_GHIDRA_DATA = {
     "date": "2026-10-09"
   },
   "findings": [
+    {
+      "title": "Earth flying monks",
+      "evidence": "Merged metadata",
+      "detail": "Three Earth overlay entries (flight tick, death, deflect) with exact byte guards, and the boss constructor identified as the flying monks. They await a maintainer import.",
+      "pr": 15,
+      "source": "analysis/overlay_functions.tsv"
+    },
+    {
+      "title": "Grounded throw victim lookup",
+      "evidence": "Open PR",
+      "detail": "Annotations for the grounded throw victim lookup and paired stepping. Not merged at this snapshot.",
+      "pr": 14,
+      "source": "analysis/functions.tsv"
+    },
     {
       "title": "Floor regions, ledge entry and XP",
       "evidence": "Merged metadata",
@@ -2110,7 +2124,37 @@ window.MKMSZ_GHIDRA_DATA = {
       "location": "Earth · file 0x9C",
       "title": "earth_boss_construct",
       "evidence": "Static-confirmed",
-      "detail": "Earth custom boss constructor",
+      "detail": "Earth custom boss constructor; type 0x19 = the flying monks (classes 0x50..0x52, health +0x654 = 0xA6)",
+      "source": "analysis/overlay_functions.tsv"
+    },
+    {
+      "category": "Overlay function",
+      "address": "0x802ED7A4",
+      "scope": "overlay_earth",
+      "location": "Earth · file 0x9C",
+      "title": "earth_flying_monk_flight_tick",
+      "evidence": "Static-confirmed",
+      "detail": "Health != 0xA6 -> deflect process 0x802ED364, health reset (immune in flight). Pending maintainer import.",
+      "source": "analysis/overlay_functions.tsv"
+    },
+    {
+      "category": "Overlay function",
+      "address": "0x802EDCB8",
+      "scope": "overlay_earth",
+      "location": "Earth · file 0x9C",
+      "title": "earth_flying_monk_death",
+      "evidence": "Static-confirmed",
+      "detail": "Never returns; scream 0xCC, sparkles, XP 0x19, count 0x802F5E38. Pending maintainer import.",
+      "source": "analysis/overlay_functions.tsv"
+    },
+    {
+      "category": "Overlay function",
+      "address": "0x802ED364",
+      "scope": "overlay_earth",
+      "location": "Earth · file 0x9C",
+      "title": "earth_flying_monk_deflect",
+      "evidence": "Static-confirmed",
+      "detail": "Deflect process spawned by the flight tick. Pending maintainer import.",
       "source": "analysis/overlay_functions.tsv"
     },
     {
