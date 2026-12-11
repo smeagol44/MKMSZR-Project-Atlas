@@ -1165,5 +1165,134 @@ window.MKMSZ_PROJECT_DATA = {
         14
       ]
     }
-  }
+  },
+  "fighters": [
+    {
+      "id": "sub-zero",
+      "name": "Sub-Zero",
+      "status": "Stock fighter",
+      "tone": "#1b5f8c",
+      "feature": null,
+      "moves": [
+        "Ice Blast",
+        "Directional Ice",
+        "Air Ice Blast",
+        "Ice Shatter",
+        "Slide",
+        "Super Slide",
+        "Ice Clone",
+        "Freeze on Contact",
+        "Polar Blast"
+      ],
+      "build": "Stock fighter file 0x87",
+      "evidence": "Default fighter",
+      "note": "The stock hero. Powers unlock by XP tier, or arrive as shuffled Power Upgrade pickups.",
+      "source": "XP-and-Progression.md",
+      "prs": [],
+      "shortBuild": "Stock file 0x87",
+      "shortEvidence": "Default"
+    },
+    {
+      "id": "sektor",
+      "name": "Sektor",
+      "status": "Product beta",
+      "tone": "#8c1f1f",
+      "feature": "Sektor Fighter Swap",
+      "moves": [
+        "Teleport Uppercut (F,F+LK)",
+        "Straight Missile (F,F+LP)",
+        "Double Missile (B,B,F+LP)",
+        "Homing Missile (F,D,B+HP)",
+        "Slide / Super Slide",
+        "Cryo Overdrive"
+      ],
+      "build": "Described build fighters/sektor.json, written by SMRE",
+      "evidence": "SMRE proofs v01–v15 Runtime-confirmed bounded; product ROM Pending",
+      "note": "The first imported fighter, rebuilt by SMRE on 2026-11-27. The legacy build stays frozen.",
+      "source": "Fighter-Recompiler-Status.md",
+      "prs": [
+        219
+      ],
+      "shortBuild": "SMRE build",
+      "shortEvidence": "Product run Pending"
+    },
+    {
+      "id": "reptile",
+      "name": "Reptile",
+      "status": "Product beta",
+      "tone": "#2f7a2a",
+      "feature": "Reptile Fighter",
+      "moves": [
+        "Slow / Fast Forceball",
+        "Acid Spit",
+        "Reverse Elbow",
+        "Invisibility",
+        "Slide (his own)",
+        "Cryo Overdrive"
+      ],
+      "build": "Described build fighters/reptile.json",
+      "evidence": "Composition v03 Runtime-confirmed bounded",
+      "note": "Milestone 4. The outfit option recolours his greens.",
+      "source": "Fighter-Recompiler-Status.md",
+      "prs": [
+        209,
+        210
+      ],
+      "shortBuild": "SMRE build",
+      "shortEvidence": "Runtime bounded (v03)"
+    },
+    {
+      "id": "rayden",
+      "name": "Rayden",
+      "status": "Product beta",
+      "tone": "#3a3fa8",
+      "feature": "Rayden Fighter",
+      "moves": [
+        "Lightning",
+        "Reversed Lightning",
+        "Teleport",
+        "Torpedo",
+        "Shocker (grab)",
+        "Slide / Super Slide",
+        "Cryo Overdrive"
+      ],
+      "build": "Described build fighters/rayden.json, pattern merge 25",
+      "evidence": "Full-seed build v02 accepted by the owner",
+      "note": "Milestone 6. Unblockable grabs cost twice Ice Blast. Uses all 16 isolated sound chains.",
+      "source": "Fighter-Recompiler-Status.md",
+      "prs": [
+        216,
+        217
+      ],
+      "shortBuild": "SMRE build",
+      "shortEvidence": "Full seed accepted"
+    },
+    {
+      "id": "cyber-smoke",
+      "name": "Cyber Smoke",
+      "status": "Product beta",
+      "tone": "#5b6675",
+      "feature": "Cyber Smoke Fighter",
+      "moves": [
+        "Spear",
+        "Teleport Uppercut",
+        "Invisibility (4th power)",
+        "Air Grab (5th power)",
+        "Slide / Super Slide",
+        "Cryo Overdrive"
+      ],
+      "build": "Described build, stock-size file with pattern merge 65",
+      "evidence": "Composition v22 and randomizer-off v04 Runtime-confirmed bounded",
+      "note": "Ambient puffs, Air Grab gate and rope fixes are Runtime-confirmed bounded. Outfit on his plating since 2026-12-02.",
+      "source": "Fighter-Recompiler-Status.md",
+      "prs": [
+        225,
+        228,
+        236,
+        239
+      ],
+      "shortBuild": "SMRE build",
+      "shortEvidence": "Runtime bounded (v22)"
+    }
+  ]
 };

@@ -1,4 +1,4 @@
-import "./validate-mkt-ui.mjs";
+import "./validate-codex-ui.mjs";
 import fs from "node:fs";
 import vm from "node:vm";
 
@@ -202,11 +202,6 @@ for (const id of [
   }
 }
 
-const html = fs.readFileSync("index.html", "utf8");
-new vm.Script(fs.readFileSync("research-ui.js", "utf8"), {filename:"research-ui.js"});
-const mktScript=fs.readFileSync("mkt-compat-ui.js", "utf8");
-new vm.Script(mktScript, { filename: "mkt-compat-ui.js" });
-new vm.Script(fs.readFileSync("atlas-ui.js", "utf8"), { filename: "atlas-ui.js" });
 const compat=project.compatibility;
 const canonicalStatuses=["established","covered","runtime","partial","pending","missing","rejected"];
 if (compat.length!==28 || project.compatibilityMilestones?.length!==8)
@@ -246,38 +241,9 @@ if (!ghidra.records.some(r=>r.category==="Typed data" && r.address==="0x800B0F68
     !ghidra.records.some(r=>r.category==="Bookmark" && r.address==="0x80030974" &&
       r.detail.includes("switch arm of 0x800304C0")))
   throw new Error("Ghidra stock-knowledge navigation regression");
-if (!html.includes('data-view="research"') || !html.includes('id="research-records"') ||
-    !html.includes('src="ghidra-data.js?v=20261210"') ||
-    !html.includes('src="research-ui.js?v=20261210"'))
-  throw new Error("Ghidra research page assets not wired up");
 if (!project.featureBoard.find(f=>f.name==="Randomizer HUD")?.detail.includes("Bridge") ||
     !project.featureBoard.find(f=>f.name==="Four Inventory Boxes")?.detail.includes("Left/Right"))
   throw new Error("Recent Inventory feature state absent");
-const inlineScripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
-  .map(match => match[1])
-  .filter(script => script.trim());
-for (const [index, script] of inlineScripts.entries()) {
-  new vm.Script(script, { filename: "index-inline-" + index + ".js" });
-}
-if (/\btail&&\{record:tail\b/.test(html)) {
-  throw new Error("dashboard contains stale undefined RDRAM capacity tail reference");
-}
-if (!html.includes("seg.dataset.recordId=r.id") ||
-    !html.includes("selectMemoryRecord(key,space,r,r.owner)") ||
-    !html.includes("function syncMemorySelection(key,id)")) {
-  throw new Error("ROM/RDRAM bars and exact records are not wired into shared selection state");
-}
-if (html.includes('.roadmap-segment:hover,.roadmap-segment.selected{outline')) {
-  throw new Error("roadmap selector uses the old clipped outline geometry");
-}
-if (!html.includes("inventoryHudTail&&{record:inventoryHudTail") ||
-     !html.includes("inventorySwitch&&{record:inventorySwitch") ||
-     !html.includes("inventoryLegend&&{record:inventoryLegend") ||
-    !html.includes("progression&&{record:progression") ||
-    !html.includes("materializer&&{record:materializer") ||
-    !html.includes("inventoryHud&&{record:inventoryHud")) {
-  throw new Error("RDRAM capacity renderer is missing current progression/materializer/Inventory HUD slices");
-}
 const readiness = context.window.MKMSZ_READINESS_DATA;
 const readinessTotals = { g: 0, y: 0, b: 0 };
 const ratingChanges = { g: 0, y: 0, b: 0 };
@@ -375,6 +341,5 @@ console.log(
   stages.stages.length + " stages / 84 pickups,",
   project.featureBoard.length + " feature cards,",
   project.compatibility.length + " compatibility rows,",
-  inlineScripts.length + " inline script(s) parsed,",
   "source " + memory.sourceCommit.slice(0, 12)
 );
