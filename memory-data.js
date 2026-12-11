@@ -1,8 +1,8 @@
-// Targeted November refresh. Unchanged records retain the previous Atlas evidence base.
+// December 10 refresh (Randomizer PRs #204–241). Unchanged records retain the previous Atlas evidence base.
 window.MKMSZ_MEMORY_DATA = {
-  "snapshot": "2026-11-11",
+  "snapshot": "2026-12-10",
   "sourceRepo": "smeagol44/MKMSZ-Randomizer",
-  "sourceCommit": "7e86e4009cfac206a3c736e29bf4c7b5de6b4a6f",
+  "sourceCommit": "40963364ba6ec02e03408f50f171651daf2253db",
   "sourcePage": "wiki/Memory-and-Allocation-Map.md",
   "rom": {
     "start": 0,
@@ -247,6 +247,20 @@ window.MKMSZ_MEMORY_DATA = {
         "production_safe": "yes",
         "reference": "box_indicator.py exact 0x74-byte region",
         "notes": "Entire region is owned even where emitted bytes are zero padding."
+      },
+      {
+        "id": "rom.production.minimap_resident",
+        "start": 719412,
+        "end": 719500,
+        "range": "[0x000AFA34, 0x000AFA8C)",
+        "class": "production",
+        "owner": "Minimap resident part (22 words)",
+        "scope": "Global code",
+        "lifecycle": "Gameplay HUD (bar process)",
+        "evidence": "Runtime-confirmed bounded (owner, 2026-12-01)",
+        "production_safe": "conditional (minimap on)",
+        "reference": "patches/minimap.py; Memory-and-Allocation-Map.md",
+        "notes": "Randomizer builds use the spare zeros of the box indicator region after style B; randomizer-off builds replace clean legal-text bytes. Overlaps rom.production.box_indicator by design."
       },
       {
         "id": "rom.production.license_text",
@@ -540,7 +554,21 @@ window.MKMSZ_MEMORY_DATA = {
         "evidence": "Runtime-confirmed by compact-tail all-stage proof; CI guards/bounds",
         "production_safe": "historical",
         "reference": "rainbow_palette.py; Address-and-Patch-Site-Registry.md",
-        "notes": "Runtime mirror is [0x801B0880,0x801B08D8); wrapper extends file 0x1A only when needed and remains below Toasty's fixed source/runtime slice. Retired November 9 after the loader conflict with imported fighters."
+        "notes": "Runtime mirror is [0x801B0880,0x801B08D8); wrapper extends file 0x1A only when needed and remains below Toasty's fixed source/runtime slice. Retired November 9 after the loader conflict with imported fighters. Reassigned 2026-11-30 to rom.production.mana_counter."
+      },
+      {
+        "id": "rom.production.mana_counter",
+        "start": 16158816,
+        "end": 16158912,
+        "range": "[0x00F69060, 0x00F690C0)",
+        "class": "production",
+        "owner": "Mana spark counter and marks palette",
+        "scope": "File 0x1A expansion module",
+        "lifecycle": "Loaded with file 0x1A",
+        "evidence": "Implementation/CI-confirmed (2026-11-30)",
+        "production_safe": "yes",
+        "reference": "mana_upgrade.py; Memory-and-Allocation-Map.md",
+        "notes": "Reassigned from the retired rainbow loader-wrapper slot (rainbow is rejected by the pipeline since 2026-11-09). Takes the 8 alignment bytes after it."
       },
       {
         "id": "rom.production.temple_special_check",
@@ -569,6 +597,20 @@ window.MKMSZ_MEMORY_DATA = {
         "production_safe": "yes",
         "reference": "inventory_boxes.py; Memory-and-Allocation-Map.md",
         "notes": "22 bytes used in a 32-byte allocation. The mask routine reads the uncached alias. The final generated file-0x1A copy begins this slice at ROM 0x01817150."
+      },
+      {
+        "id": "rom.production.mana_upgrade",
+        "start": 16159088,
+        "end": 16159296,
+        "range": "[0x00F69170, 0x00F69240)",
+        "class": "production",
+        "owner": "Mana module: recharge and marks entries",
+        "scope": "File 0x1A expansion module",
+        "lifecycle": "Loaded with file 0x1A; gameplay bar process",
+        "evidence": "Recharge Runtime-confirmed bounded (v01, v02); marks Implementation/CI-confirmed",
+        "production_safe": "yes",
+        "reference": "mana_upgrade.py; Memory-and-Allocation-Map.md",
+        "notes": "The whole unowned FF gap between the key-stage table and lifecycle v06."
       },
       {
         "id": "rom.production.lifecycle_v06",
@@ -820,21 +862,35 @@ window.MKMSZ_MEMORY_DATA = {
         "evidence": "No owner/use established",
         "production_safe": "no",
         "reference": "PR #137 output-size policy; Inventory HUD allocations; Memory-and-Allocation-Map.md",
-        "notes": "Baseline Sub-Zero build leaves this span unassigned. Selecting Sektor claims the separately marked fighter carrier inside it. Unassigned capacity does not establish reusable stock ROM space."
+        "notes": "Baseline Sub-Zero build leaves this span unassigned. An imported fighter claims the fighter tail [0x01820000, 0x01880000) and the minimap option claims [0x01F00000, 0x01F10000). Unassigned capacity does not establish reusable stock ROM space."
       },
       {
         "id": "rom.conditional.sektor_file_and_samples",
         "start": 25296896,
-        "end": 25617600,
-        "range": "[0x01820000, 0x0186E4C0)",
+        "end": 25690112,
+        "range": "[0x01820000, 0x01880000)",
         "class": "fighter-conditional",
-        "owner": "Sektor fighter file and sample carrier",
-        "scope": "Generated Sektor build",
+        "owner": "Imported fighter file and sample carrier (fighter tail)",
+        "scope": "Generated build with an imported fighter",
         "lifecycle": "File 0x87 load / gameplay",
-        "evidence": "Implementation/CI-confirmed; bounded composition runtime evidence",
-        "production_safe": "Sektor only",
-        "reference": "fighter_swap.py; Memory-and-Allocation-Map.md",
-        "notes": "Guarded carrier. File 0x87 [0x01820000, 0x018659E0); samples [0x01866000, 0x0186E4C0). Includes alignment between them."
+        "evidence": "Implementation/CI-confirmed; bounded composition runtime evidence per fighter",
+        "production_safe": "Imported-fighter builds only",
+        "reference": "fighter_swap.py; fighter_build.production; Memory-and-Allocation-Map.md",
+        "notes": "Enlarged from [0x01820000, 0x0186E4C0) on 2026-11-26 for Rayden. Holds file 0x87 at the stock size 0x459E0 from 0x01820000 and the donor samples after it. The patch requires the range to be 0xFF after every upstream owner."
+      },
+      {
+        "id": "rom.production.minimap_pack",
+        "start": 32505856,
+        "end": 32571392,
+        "range": "[0x01F00000, 0x01F10000)",
+        "class": "production",
+        "owner": "Minimap code blob and eight stage map records",
+        "scope": "Generated 32 MiB output (randomizer); [0x00FE0000, 0x00FF0000) in randomizer-off builds",
+        "lifecycle": "Copied to the reserved RDRAM block on first use and on stage change",
+        "evidence": "Runtime-confirmed bounded (owner, 2026-12-01)",
+        "production_safe": "conditional (minimap on)",
+        "reference": "patches/minimap.py; Memory-and-Allocation-Map.md",
+        "notes": "0x3050 bytes used. The patch requires the whole 0x10000 to be 0xFF after every other owner. Taken from the unassigned generated tail."
       }
     ]
   },
@@ -1089,6 +1145,20 @@ window.MKMSZ_MEMORY_DATA = {
         "notes": "Exact region mirrors ROM owner."
       },
       {
+        "id": "rdram.production.minimap_resident",
+        "start": 716340,
+        "end": 716428,
+        "range": "[0x0AEE34, 0x0AEE8C)",
+        "class": "production",
+        "owner": "Minimap resident part",
+        "scope": "Global code",
+        "lifecycle": "Gameplay HUD",
+        "evidence": "Runtime-confirmed bounded (owner, 2026-12-01)",
+        "production_safe": "conditional (minimap on)",
+        "reference": "patches/minimap.py",
+        "notes": "Inside rdram.production.box_indicator (spare zeros) in randomizer builds."
+      },
+      {
         "id": "rdram.production.license_text",
         "start": 716440,
         "end": 716476,
@@ -1176,7 +1246,7 @@ window.MKMSZ_MEMORY_DATA = {
         "evidence": "Runtime-confirmed by compact rainbow v01; CI-confirmed bounds",
         "production_safe": "yes",
         "reference": "runtime_v2.py, rainbow_palette.py",
-        "notes": "The former Rainbow helper is retired. These bytes remain inside the fixed MKMSZR reservation."
+        "notes": "The former Rainbow helper is retired. These bytes remain inside the fixed MKMSZR reservation. Assigned 2026-11-30 to the box indicator style B routine (0xD0 bytes run from KSEG1 0xA01AF700, reached through a trampoline at 0x800AEE24)."
       },
       {
         "id": "rdram.production.state_header",
@@ -1326,7 +1396,21 @@ window.MKMSZ_MEMORY_DATA = {
         "evidence": "Runtime-confirmed by compact-tail all-stage proof; CI guards/bounds",
         "production_safe": "historical",
         "reference": "rainbow_palette.py",
-        "notes": "Uses only the start of the established controls-to-Toasty gap; Toasty remains fixed at 0x801B1000. Retired November 9 after the loader conflict with imported fighters."
+        "notes": "Uses only the start of the established controls-to-Toasty gap; Toasty remains fixed at 0x801B1000. Retired November 9 after the loader conflict with imported fighters. Reassigned 2026-11-30 to rdram.production.mana_counter."
+      },
+      {
+        "id": "rdram.production.mana_counter",
+        "start": 1771648,
+        "end": 1771744,
+        "range": "[0x1B0880, 0x1B08E0)",
+        "class": "production",
+        "owner": "Mana spark counter and marks palette",
+        "scope": "Expansion-pool suballocation",
+        "lifecycle": "Loaded with file 0x1A",
+        "evidence": "Implementation/CI-confirmed (2026-11-30)",
+        "production_safe": "yes",
+        "reference": "mana_upgrade.py",
+        "notes": "Reassigned from the retired rainbow loader-wrapper slot, plus the 8 alignment bytes before the Temple module."
       },
       {
         "id": "rdram.production.temple_special_check",
@@ -1357,6 +1441,20 @@ window.MKMSZ_MEMORY_DATA = {
         "reference": "inventory_boxes.py; Memory-and-Allocation-Map.md",
         "notes": "22 bytes used in a 32-byte allocation. The mask routine reads the uncached alias. The final generated file-0x1A copy begins this slice at ROM 0x01817150.",
         "aliases": "KSEG0 0x801B0970; KSEG1 0xA01B0970"
+      },
+      {
+        "id": "rdram.production.mana_upgrade",
+        "start": 1771920,
+        "end": 1772128,
+        "range": "[0x1B0990, 0x1B0A60)",
+        "class": "production",
+        "owner": "Mana module: recharge entry 0x801B0990 and marks entry 0x801B09BC",
+        "scope": "Expansion-pool suballocation",
+        "lifecycle": "Loaded with file 0x1A; gameplay bar process",
+        "evidence": "Recharge Runtime-confirmed bounded (v01, v02); marks Implementation/CI-confirmed",
+        "production_safe": "yes",
+        "reference": "mana_upgrade.py",
+        "notes": "Called from 0x8005C3D8 (recharge) and 0x8005CEF4 (marks). No other reader or writer found."
       },
       {
         "id": "rdram.production.lifecycle_v06",
@@ -1469,13 +1567,13 @@ window.MKMSZ_MEMORY_DATA = {
         "end": 1782640,
         "range": "[0x001B30F0, 0x001B3370)",
         "class": "fighter-conditional",
-        "owner": "Sektor fixed loader",
+        "owner": "Imported-fighter fixed loader",
         "scope": "Generated Sektor build",
         "lifecycle": "File 0x87 load / gameplay",
         "evidence": "Implementation/CI-confirmed; bounded composition runtime evidence",
         "production_safe": "Sektor only",
         "reference": "fighter_swap.py; Memory-and-Allocation-Map.md",
-        "notes": "0x280 bytes for relocation, load wrapper and throw trampolines. The parent reservation ends at 0x1B3420.",
+        "notes": "0x280 bytes for relocation, load wrapper and throw trampolines. The parent reservation ends at 0x1B3420. Described fighters (Reptile, Rayden, Sektor since SMRE) use the same place; Cyber Smoke's loader and its scheduler/draw trampolines extend to 0x801B33D0.",
         "aliases": "KSEG0 0x801B30F0; KSEG1 0xA01B30F0"
       },
       {
@@ -1492,10 +1590,24 @@ window.MKMSZ_MEMORY_DATA = {
         "production_safe": "conditional",
         "reference": "addresses.py, pickup_persistence.py",
         "notes": "Corrects superseded 0x802FCE20; surrounding overlay/runtime space is not inferred from this word."
+      },
+      {
+        "id": "rdram.production.minimap_block",
+        "start": 4190208,
+        "end": 4194304,
+        "range": "[0x3FF000, 0x400000)",
+        "class": "production",
+        "owner": "Minimap block: build-identifier word, state, stage table, palette, code and current map",
+        "scope": "Top of 4 MiB RDRAM, taken from dynamic texture storage",
+        "lifecycle": "Copied in on first use; survives stage loads and soft resets",
+        "evidence": "Runtime-confirmed bounded at 0x1000 (owner, 2026-12-01)",
+        "production_safe": "conditional (minimap on)",
+        "reference": "patches/minimap.py",
+        "notes": "KSEG1 only. The storage-top constant 0x80400000 is lowered in its only two uses (0x8001C43C, 0x8001CA4C). Size is build-derived."
       }
     ]
   },
   "recordAuditBaseCommit": "52139f021212c94bb483cc6ec1a6cecda5c94fa1",
-  "refreshScope": "Targeted canonical refresh on 2026-10-10; unchanged older records retain their original audit base. Not an exhaustive re-audit of every interval or feature.",
-  "previousSnapshotCommit": "a8601aac6de0ad2f1db1a86c868242902cbab850"
+  "refreshScope": "Refresh on 2026-12-10 from Randomizer PRs #204–241 and Ghidra PRs #14–15. Records touched by those PRs were re-read against the Wiki at the pinned commit; unchanged older records retain their original audit base.",
+  "previousSnapshotCommit": "7e86e4009cfac206a3c736e29bf4c7b5de6b4a6f"
 };

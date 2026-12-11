@@ -1,7 +1,7 @@
-// Targeted November refresh. Unchanged records retain the previous Atlas evidence base.
+// December 10 refresh (Randomizer PRs #204–241, Ghidra #14–15). Unchanged records retain the previous Atlas evidence base.
 window.MKMSZ_PROJECT_DATA = {
-  "snapshot": "2026-11-11",
-  "sourceCommit": "7e86e4009cfac206a3c736e29bf4c7b5de6b4a6f",
+  "snapshot": "2026-12-10",
+  "sourceCommit": "40963364ba6ec02e03408f50f171651daf2253db",
   "featureBoard": [
     {
       "group": "Core",
@@ -157,13 +157,14 @@ window.MKMSZ_PROJECT_DATA = {
       "name": "Inventory Box Indicator",
       "state": "production",
       "kind": "have",
-      "detail": "BOX n OF 4 renders through the native text path.",
+      "detail": "BOX 1 2 3 4 with the active box in Ice Blue (style B, the owner's pick from rendered mock-ups, 2026-11-30). The routine runs from the Runtime V2 tail through a trampoline at 0x800AEE24. Implementation/CI-confirmed; accepted by the owner.",
       "source": "Project-Status.md",
       "technicalName": "Native box indicator",
       "track": "QoL",
       "scope": "extra",
       "effort": 1,
-      "completion": 1
+      "completion": 1,
+      "introduced": "Style B · PR #231"
     },
     {
       "group": "Presentation",
@@ -225,14 +226,14 @@ window.MKMSZ_PROJECT_DATA = {
       "name": "Browser Patcher Experience",
       "state": "production",
       "kind": "have",
-      "detail": "The deployed web patcher validates target/donor files at selection time, runs CPU-heavy Pyodide patching in a Web Worker, supports click/browse and drag/drop ROM inputs, exposes live settings/build summaries plus seed Randomize/Copy, keeps an animated 80-message non-repeating flavor deck during builds, and presents a dedicated success/download card. Failures still surface real worker/Python diagnostics.",
+      "detail": "Three-column desktop layout: Game files, Fighter & title, Seed & modes, Randomizer Features, Run Settings, Default Game Settings and Debug options, all visible by default and stacked on narrow screens. Compact rows with visible on/off labels; animated ice shards in the header (static with reduced motion). The Swap character window shows MKT's select screen decoded from the user's donor.",
       "source": "Web-Patcher-and-Product.md",
       "technicalName": "Responsive browser patcher UX / preflight validation",
       "track": "QoL",
       "scope": "extra",
       "effort": 2,
       "completion": 1,
-      "introduced": "PRs #142, #144, #145"
+      "introduced": "PR #233, #237"
     },
     {
       "group": "1.0",
@@ -292,14 +293,14 @@ window.MKMSZ_PROJECT_DATA = {
       "name": "Randomizer HUD",
       "state": "beta",
       "kind": "have",
-      "detail": "The native Inventory HUD and four-box controls have bounded runtime evidence. Wind2/Wind3 portraits are corrected and pickup-mode Power Upgrades trigger the native new-power popup. The vanilla audio speed-up has a separate default-on fix. Representative full-seed HUD and lifecycle coverage is pending.",
+      "detail": "The Inventory HUD shows colored STG# credential labels, item titles, streamed portraits, the eight-stage STG CHECKS KEYS table, REQUIRED POWERS X/Y and XX/85 (v21), with nonblocking Power feedback (v23). Since 2026-11-30 Wind key labels follow progression order (WIND2 = Triangle, WIND3 = Three Bars), and the HUD reloads its lazily loaded data block when the allocator has freed it, which fixed the Inventory hang after Bridge's dinosaur (Runtime-confirmed bounded, v24).",
       "source": "1.0-Requirements-and-Roadmap.md",
       "technicalName": "Full native randomizer HUD",
       "track": "Core",
       "scope": "1.0",
       "effort": 8,
       "completion": 1,
-      "introduced": "Inventory HUD v21 + Power feedback v23"
+      "introduced": "Inventory HUD v21 + Power feedback v23; PR #227, #230"
     },
     {
       "group": "Lifecycle",
@@ -386,18 +387,18 @@ window.MKMSZ_PROJECT_DATA = {
       "introduced": "ENEMYPLAN05 representative proof"
     },
     {
-      "group": "Research",
+      "group": "Fighters",
       "name": "Sektor Fighter Swap",
       "state": "beta",
       "kind": "have",
-      "detail": "Swap character on the web or use --fighter sektor in the CLI with MKT N64 USA Rev. 2 and SPECIALS: CLASSIC. The production builder reproduces the bounded v13 composition, including teleport uppercut, straight rocket, homing rocket, and Double Missile. Full-seed Sektor validation and runtime checks of the newer shared pickup/grab poses are pending.",
-      "source": "MKT-to-MKMSZ-Compatibility-Layer.md",
-      "technicalName": "FighterSwapPatch / Sektor",
+      "detail": "Swap character on the web or --fighter sektor in the CLI (MKT N64 USA Rev. 2 donor). Since 2026-11-27 (SMRE step 3) Sektor is built from his description fighters/sektor.json: body, MKT throw and combos, and teleport uppercut, straight, double and homing missiles written by SMRE (Sektor SMRE proofs v01–v15, Runtime-confirmed bounded). Slots, costs, the Super Slide tier, help, icons and outfit are the product's. Every imported fighter also gets Cryo Overdrive. The product ROM's own runtime check is Pending; the legacy build stays frozen as sektor-legacy.",
+      "source": "Fighter-Recompiler-Status.md",
+      "technicalName": "FighterSwapPatch / fighters/sektor.json",
       "track": "4Fun",
       "scope": "extra",
       "effort": 6,
       "completion": 0.9,
-      "introduced": "PR #194"
+      "introduced": "PR #219"
     },
     {
       "group": "Presentation",
@@ -442,17 +443,18 @@ window.MKMSZ_PROJECT_DATA = {
       "introduced": "isolated Temple audio PR #138"
     },
     {
-      "group": "Research",
-      "name": "MKT Move Import Research",
-      "state": "partial",
-      "kind": "future",
-      "detail": "The shared animation-script grammar, command records, Reptile/Sektor special readings and engine-neutral components now drive a recompiler. The generic body builder reproduces Sektor; the projectile backend reproduces the bounded forceball proof byte for byte. Full Reptile integration is still in progress.",
+      "group": "Fighters",
+      "name": "Special Move Recompile Engine",
+      "state": "beta",
+      "kind": "have",
+      "detail": "SMRE writes each special from its MKT command record: the command block, conditions read from the condition routine, the action's steps and movement. Sektor, Reptile and Rayden are built entirely by it (step 1, byte-identical to the accepted builds) and it has a grab rule for moves like Rayden's Shocker (Runtime-confirmed bounded, Rayden v31 and Reptile v24). Combo graphs, projectile rules and impact defaults are generic. Machine-code recognition for the rest of the roster is still open.",
       "source": "Fighter-Recompiler-Status.md",
-      "technicalName": "Generic donor-move adapter",
+      "technicalName": "SMRE (generate.Generator)",
       "track": "4Fun",
       "scope": "extra",
       "effort": 5,
-      "completion": 0.35
+      "completion": 0.8,
+      "introduced": "PR #218"
     },
     {
       "group": "Controls",
@@ -537,6 +539,160 @@ window.MKMSZ_PROJECT_DATA = {
       "effort": 2,
       "completion": 1,
       "introduced": "PR #183"
+    },
+    {
+      "group": "Fighters",
+      "name": "Reptile Fighter",
+      "state": "beta",
+      "kind": "have",
+      "detail": "Fighter option --fighter reptile / web Swap character (2026-11-13). Body, combos, throw, slide and all five MKT specials: forceballs, Acid Spit, Reverse Elbow and Invisibility (recast cancels, no Ice recharge while invisible). The CLI output equals his composition v03, Runtime-confirmed bounded after the Temple MONK3 forceball crash was fixed. The outfit option recolours his greens.",
+      "source": "Fighter-Recompiler-Status.md",
+      "technicalName": "fighters/reptile.json",
+      "track": "4Fun",
+      "scope": "extra",
+      "effort": 5,
+      "completion": 0.95,
+      "introduced": "PR #209, #210"
+    },
+    {
+      "group": "Fighters",
+      "name": "Rayden Fighter",
+      "state": "beta",
+      "kind": "have",
+      "detail": "Fighter option --fighter rayden (2026-11-26). Lightning, reversed Lightning, Teleport, Torpedo (MKT's version) and the Shocker, an unblockable grab costing twice Ice Blast that holds the victim at his hands with its grab sound. Generic Slide and Super Slide, icons, help and a blue outfit. He fits the stock fighter-file size with a gentle pattern merge (distance 25). Full-seed build v02 accepted by the owner (2026-11-27).",
+      "source": "Fighter-Recompiler-Status.md",
+      "technicalName": "fighters/rayden.json",
+      "track": "4Fun",
+      "scope": "extra",
+      "effort": 6,
+      "completion": 0.95,
+      "introduced": "PR #212–#217"
+    },
+    {
+      "group": "Fighters",
+      "name": "Cyber Smoke Fighter",
+      "state": "beta",
+      "kind": "have",
+      "detail": "Fighter option for Cyber Smoke (2026-11-29). Air Grab is a power (fifth slot), Invisibility the fourth, with redone Power Ups icons; his full MKT throw plays. His file is held at the stock size with a pattern merge (distance 65 since Cryo Overdrive). Fixes: ambient puffs exhausting texture storage, Block freezing the game once Air Grab's tier was reached (Runtime-confirmed bounded), and an outfit on his plating (2026-12-02).",
+      "source": "Fighter-Recompiler-Status.md",
+      "technicalName": "Cyber Smoke described build",
+      "track": "4Fun",
+      "scope": "extra",
+      "effort": 7,
+      "completion": 0.95,
+      "introduced": "PR #223–#228, #236, #239"
+    },
+    {
+      "group": "Fighters",
+      "name": "Turn Off Randomizer",
+      "state": "beta",
+      "kind": "have",
+      "detail": "Web toggle (enabled with a swapped fighter) and CLI --no-randomizer: a vanilla game with the imported fighter and outfit, the audio fix, the logo bypass and the title branding. Builds are branded CHARSWAP'D (owner-supplied title art and legal-screen text). Every randomizer setting is locked; the eight main-stage XP caps take the 20,000 ceiling. Cyber Smoke randomizer-off v04 is Runtime-confirmed bounded.",
+      "source": "Web-Patcher-and-Product.md",
+      "technicalName": "patches/fighter_only.py",
+      "track": "4Fun",
+      "scope": "extra",
+      "effort": 3,
+      "completion": 1,
+      "introduced": "PR #224, #226"
+    },
+    {
+      "group": "UI",
+      "name": "Minimap",
+      "state": "beta",
+      "kind": "have",
+      "detail": "Off-by-default option (web Minimap, CLI --minimap): a 48x48 side-view stage map under the health bars, with the randomizer on or off. Maps are rendered at build time from each stage's geometry file in the clean ROM; keys show green and collected pickups are hidden. Production Runtime-confirmed bounded on two test builds (owner, 2026-12-01). Other fighters and seeds, peak texture use and per-frame cost remain untested.",
+      "source": "Data-Structures-and-Encodings.md",
+      "technicalName": "patches/minimap.py",
+      "track": "QoL",
+      "scope": "extra",
+      "effort": 4,
+      "completion": 1,
+      "introduced": "PR #232"
+    },
+    {
+      "group": "Items",
+      "name": "Mana Spark Upgrades",
+      "state": "beta",
+      "kind": "have",
+      "detail": "Mana sparks become permanent Ice-recharge upgrades: each still refills Ice, and 0/1/2/3 collected sparks give a point every 10/8/6/4 ticks. Light-blue \"+\" marks by the Ice bar show the count. Recharge proofs v01 and v02 Runtime-confirmed bounded; marks Implementation/CI-confirmed and accepted by the owner. Randomizer builds only.",
+      "source": "Pickups-and-Item-Randomization.md",
+      "technicalName": "mana_upgrade.py",
+      "track": "4Fun",
+      "scope": "extra",
+      "effort": 2,
+      "completion": 1,
+      "introduced": "PR #230, #231"
+    },
+    {
+      "group": "Product",
+      "name": "Debug: All Powers Unlocked",
+      "state": "beta",
+      "kind": "have",
+      "detail": "Debug option (web) and --debug-all-powers (CLI): every stage entry sets XP to the 20,000 ceiling, so every power is available. Randomizer builds only. Runtime-confirmed bounded in both progression modes (owner, 2026-12-01).",
+      "source": "XP-and-Progression.md",
+      "technicalName": "--debug-all-powers",
+      "track": "QoL",
+      "scope": "extra",
+      "effort": 1,
+      "completion": 1,
+      "introduced": "PR #235"
+    },
+    {
+      "group": "Fighters",
+      "name": "Cryo Overdrive",
+      "state": "partial",
+      "kind": "have",
+      "detail": "A passive power for every imported fighter, never a pickup: hold Block, then F, F + Run with a full Ice meter, and for 7 seconds every hit does 0 damage and freezes, so imported fighters can take Shinnok's amulet. Proofs v01–v04 (Reptile, Smoke, Rayden, randomizer off) are Runtime-confirmed bounded; production on the 0x8002DF10 hit seam is Implementation/CI-confirmed, runtime Pending. Monk proof v02 (any hit counts in the vanilla appear/disappear window, 8 s, free specials) is untested; v01's in-flight kills were rejected.",
+      "source": "Player-Actions-and-Special-Moves.md",
+      "technicalName": "cryo_overdrive",
+      "track": "4Fun",
+      "scope": "extra",
+      "effort": 3,
+      "completion": 0.7,
+      "introduced": "PR #240, #241"
+    },
+    {
+      "group": "Fighters",
+      "name": "Rope & Ledge Poses",
+      "state": "partial",
+      "kind": "want",
+      "detail": "Imported fighters show stance frame 0 on ropes and ledges. Approved design v20: a 6-frame two-arm climb from each fighter's MKT run frames, refilled legs, head up 15°, RotSprite rotation and a dithered seam; ledge hang wobbles about the hands. Mock-ups for all 30 MKT fighters (v24) await review. ROM proof v01 was Rejected (third arm), v02 is untested, and ROM builds are paused by the owner.",
+      "source": "Fighter-Recompiler-Status.md",
+      "technicalName": "body_build.Extras rope/ledge frames",
+      "track": "4Fun",
+      "scope": "extra",
+      "effort": 4,
+      "completion": 0.4,
+      "introduced": "PR #241"
+    },
+    {
+      "group": "Research",
+      "name": "Hitlag & Cancel Engine",
+      "state": "proof",
+      "kind": "future",
+      "detail": "The hitlag and cancel engine from the owner's Ryu v40 proof ROM, ported to vanilla Sub-Zero as proof v01 (randomizer off, max EXP); runtime Pending. Open on Ryu: normal-to-special cancels, air attacks clipping into the ground and dropped held-direction motions.",
+      "source": "Player-Actions-and-Special-Moves.md",
+      "technicalName": "Hitlag/cancel stub-cave gates",
+      "track": "4Fun",
+      "scope": "extra",
+      "effort": 4,
+      "completion": 0.2,
+      "introduced": "PR #241"
+    },
+    {
+      "group": "Research",
+      "name": "Enlarged Sound Bank",
+      "state": "proof",
+      "kind": "future",
+      "detail": "Sixteen isolated chains limit fighter sounds; Rayden uses them all. The audio heap has about 2 KB free after boot, about five extra chains per build. A prototype moved both audio modules above the fighter tail and appended Rayden's grab voice; the owner stopped it for one sound and the work is parked in draft PR #220. Not runtime-tested.",
+      "source": "Sounds-and-Music.md",
+      "technicalName": "Audio bank relocation prototype",
+      "track": "4Fun",
+      "scope": "extra",
+      "effort": 3,
+      "completion": 0.3,
+      "introduced": "Draft PR #220"
     }
   ],
   "compatibility": [
@@ -671,9 +827,9 @@ window.MKMSZ_PROJECT_DATA = {
       "capability": "Victim reactions",
       "donor": "Donor selector/function",
       "target": "Semantically equivalent MKMSZ reaction",
-      "status": "missing",
-      "detail": "No generic reaction map; player-victim grab/throw remains a known gap.",
-      "source": "MKT-Adapter-Primitives.md"
+      "status": "partial",
+      "detail": "Reactions now come from a small allocated pool (0x2B, 0x23, 0x4C, 0x4E). The grab rule gives Rayden's Shocker its held-victim reaction (Runtime-confirmed bounded). A universal donor-to-host reaction map is still missing.",
+      "source": "Memory-and-Allocation-Map.md"
     },
     {
       "area": "Combat",
@@ -690,7 +846,7 @@ window.MKMSZ_PROJECT_DATA = {
       "donor": "MKT combo records",
       "target": "Native combo graph with relocated donor records",
       "status": "runtime",
-      "detail": "Sektor’s accepted v62 records are the regression fixture. The generic translator and Reptile combo/throw input proof are in open PR #203. Reptile’s input proof awaits manual testing.",
+      "detail": "Sektor's v62 records remain the regression fixture. The generic translator (fighter_import.combos) builds Reptile, Rayden, Sektor and Cyber Smoke combos and throws; graphs larger than the host's six records overflow into the payload. Runtime-confirmed per fighter on bounded routes.",
       "source": "MKT-Adapter-Primitives.md"
     },
     {
@@ -708,8 +864,8 @@ window.MKMSZ_PROJECT_DATA = {
       "donor": "Sektor / robot animation families",
       "target": "Reusable common-action body builder",
       "status": "runtime",
-      "detail": "Sektor’s bounded common-animation evidence carries forward. The generic builder supports fighter descriptions, computed layouts and the accepted Reptile body. The newer shared pickup and grabbed-by-enemy recipes await runtime confirmation.",
-      "source": "Fighter-Recompiler-Status.md"
+      "detail": "Generic common animations cover every described fighter: Slide and Super Slide use the low kick's extended frame (2026-12-01), and the five knockdown entry offsets point at each fighter's own lying and fall-back frames (Static-confirmed; runtime Pending).",
+      "source": "MKT-Adapter-Primitives.md"
     },
     {
       "area": "Projectiles",
@@ -753,8 +909,8 @@ window.MKMSZ_PROJECT_DATA = {
       "donor": "rocket palette, smoke, sound, explosion, strike semantics",
       "target": "Sektor-specific effects plus a reusable projectile backend",
       "status": "partial",
-      "detail": "Sektor’s straight and homing rockets exercised donor art, palette, impact and sound on bounded routes. Full reusable palette/texture/effect lifecycle coverage remains pending.",
-      "source": "Fighter-Recompiler-Components.md"
+      "detail": "impact_at_hit, impact_mirror and impact_keep_y are the defaults for every at-opponent impact, accepted for Rayden's lightning and Reptile's Acid Spit. Drawn frames are selected per projectile part. Other donors' impacts are untested.",
+      "source": "Fighter-Recompiler-Status.md"
     },
     {
       "area": "Fighter",
@@ -762,8 +918,8 @@ window.MKMSZ_PROJECT_DATA = {
       "donor": "Victory, projectile, dizzy, later reactions",
       "target": "Mythologies-specific slot families",
       "status": "partial",
-      "detail": "P28/P29 v06 rope-owner probe is Runtime-confirmed on a bounded route; final fallback policy and many other rare families remain open.",
-      "source": "Sub-Zero-to-Sektor-Animation-Mapping.md"
+      "detail": "The rope companion draws a transparent 8x8 frame (fixed a texture overflow into the minimap). Rope climb and ledge hang design v20 is approved; ROM proof v01 was Rejected and v02 is untested. Many other rare families remain open.",
+      "source": "Fighter-Recompiler-Status.md"
     },
     {
       "area": "Integration",
@@ -771,8 +927,8 @@ window.MKMSZ_PROJECT_DATA = {
       "donor": "MKT command/action behavior",
       "target": "Special commands, move programs and host components",
       "status": "partial",
-      "detail": "Sektor’s four specials run in the bounded composition. Every Reptile/Sektor special has an annotated MKT reading and a move program. Reusable host lowering beyond the demonstrated projectile remains in progress.",
-      "source": "Fighter-Recompiler-MKT-Moves.md"
+      "detail": "SMRE writes every special of Sektor, Reptile and Rayden from MKT command records, with a grab rule; Cyber Smoke uses the same engine. Each fighter is Runtime-confirmed bounded. Moves outside these four fighters, and machine-code recognition for the rest of the roster, are not yet covered.",
+      "source": "Fighter-Recompiler-Status.md"
     },
     {
       "area": "Integration",
@@ -780,8 +936,8 @@ window.MKMSZ_PROJECT_DATA = {
       "donor": "Translated fighter/move payload",
       "target": "Relocatable payload inside file 0x87, conditional 32 MiB carrier",
       "status": "runtime",
-      "detail": "The stock-size fighter file holds the payload. Sektor’s file and samples load above 16 MiB, with a guarded file-0x1A loader in the reserved pool. The bounded v13 composition underlies the released option.",
-      "source": "Sektor-Takeover-Proof-History.md"
+      "detail": "Every imported fighter ships in a stock-size file 0x87 (0x459E0) with its code as a relocatable blob, loaded by a fixed loader at 0x801B30F0. The fighter tail [0x01820000, 0x01880000) holds the file and samples in the 32 MiB output. The arena is unchecked, so product files are capped at the stock size.",
+      "source": "Memory-and-Allocation-Map.md"
     },
     {
       "area": "Architecture",
@@ -794,137 +950,349 @@ window.MKMSZ_PROJECT_DATA = {
     }
   ],
   "progressModel": {
-    "note": "Feature-card completion measures the feature itself: implementation plus feature-specific validation. End-to-end release testing is tracked as release process/evidence rather than as a feature card. Optional and experimental tracked work remains beyond the 1.0 marker.",
+    "note": "1.0 reached on 2026-11-30: the owner played representative full global seeds end to end several times, and the defect they exposed (the Bridge dinosaur Inventory hang) was fixed. Feature-card completion measures the feature itself: implementation plus feature-specific validation. Optional and experimental tracked work remains beyond the 1.0 marker.",
     "releaseLabel": "1.0",
-    "extraLabel": "Tracked extras"
+    "extraLabel": "Tracked extras",
+    "releaseReached": "2026-11-30"
   },
   "recordAuditBaseCommit": "52139f021212c94bb483cc6ec1a6cecda5c94fa1",
-  "refreshScope": "Targeted canonical refresh on 2026-10-10; unchanged older records retain their original audit base. Not an exhaustive re-audit of every interval or feature.",
+  "refreshScope": "Refresh on 2026-12-10 from Randomizer PRs #204–241 and Ghidra PRs #14–15. Feature, fighter and MKT records were re-read against the Wiki at the pinned commit; unchanged older records retain their original audit base.",
   "compatibilityMilestones": [
     {
       "version": "v62",
       "title": "Common combo graph",
       "evidence": "Runtime-confirmed bounded",
       "detail": "Sektor's MKT combo strings work on the tested host route after translating game-local reaction selectors to MKMSZ-native meanings.",
-      "source": "MKT-Adapter-Primitives.md"
+      "source": "MKT-Adapter-Primitives.md",
+      "fighter": "Sektor"
     },
     {
       "version": "v75",
       "title": "Stable missile flight",
       "evidence": "Runtime-confirmed bounded",
       "detail": "Facing-aware launch, two-substep cadence folding and tuned velocity retain a stable straight-missile baseline on the tested route.",
-      "source": "Sektor-Takeover-Proof-History.md"
+      "source": "Sektor-Takeover-Proof-History.md",
+      "fighter": "Sektor"
     },
     {
       "version": "v87",
       "title": "Faithful rocket visuals",
       "evidence": "Runtime-confirmed bounded",
       "detail": "Native-compatible rocket image and dynamic palette work as a donor-faithful visual proof; this is not a generic resource pipeline.",
-      "source": "Sektor-Takeover-Proof-History.md"
+      "source": "Sektor-Takeover-Proof-History.md",
+      "fighter": "Sektor"
     },
     {
       "version": "v89",
       "title": "Correct first visible frame",
       "evidence": "Runtime-confirmed bounded",
       "detail": "Synchronous texture-slot preparation before actor-list insertion fixes the stale Ice-derived first frame in the bounded straight-missile proof.",
-      "source": "MKT-Adapter-Primitives.md"
+      "source": "MKT-Adapter-Primitives.md",
+      "fighter": "Sektor"
+    },
+    {
+      "version": "v03",
+      "fighter": "Reptile",
+      "title": "Reptile composition",
+      "evidence": "Runtime-confirmed bounded",
+      "detail": "Reptile through the product Fighter option, after v02's forceball crash on a Temple MONK3 was fixed with the stock victim morphs. The CLI output equals it byte for byte.",
+      "source": "Status-Update-Log.md"
+    },
+    {
+      "version": "v15",
+      "fighter": "Sektor",
+      "title": "Sektor by SMRE",
+      "evidence": "Runtime-confirmed bounded",
+      "detail": "Sektor's body, MKT throw, combos and four specials written by SMRE from MKT; replaces the legacy Sektor build in the Fighter option.",
+      "source": "Fighter-Recompiler-Status.md"
+    },
+    {
+      "version": "v31",
+      "fighter": "Rayden",
+      "title": "SMRE grab rule",
+      "evidence": "Runtime-confirmed bounded",
+      "detail": "The Shocker written by the generator's grab rule: one unblockable strike in front of him, the held-victim reaction and MKT's timing (Reptile v24 checked alongside).",
+      "source": "Fighter-Recompiler-Status.md"
+    },
+    {
+      "version": "v22",
+      "fighter": "Cyber Smoke",
+      "title": "Smoke at stock size",
+      "evidence": "Runtime-confirmed bounded",
+      "detail": "Cyber Smoke's composition at the stock fighter-file size with his full MKT throw; randomizer-off v04 runs the same fighter without the randomizer.",
+      "source": "Fighter-Recompiler-Status.md"
     }
   ],
-  "previousSnapshotCommit": "a8601aac6de0ad2f1db1a86c868242902cbab850",
+  "previousSnapshotCommit": "7e86e4009cfac206a3c736e29bf4c7b5de6b4a6f",
   "recentUpdates": [
     [
-      "Fighter swap",
-      "Sektor is available in the browser and CLI. Full-seed testing is pending.",
-      "MKT-to-MKMSZ-Compatibility-Layer.md",
+      "1.0 reached",
+      "The owner played representative full global seeds end to end several times. The Bridge dinosaur Inventory hang they exposed was fixed.",
+      "Project-Status.md",
       [
-        192,
-        193,
-        194,
-        195,
-        196
+        227,
+        230
       ]
     ],
     [
-      "Audio speed-up",
-      "Default-on production fix lowers the vanilla AI FIFO reserve from 320 to 272 samples.",
-      "Sounds-and-Music.md",
+      "Three more fighters",
+      "Reptile, Rayden and Cyber Smoke are Fighter options next to Sektor, all built by the Special Move Recompile Engine from MKT.",
+      "Fighter-Recompiler-Status.md",
       [
-        183
+        209,
+        210,
+        216,
+        217,
+        218,
+        219,
+        225,
+        228
       ]
     ],
     [
-      "Runtime corrections",
-      "Water’s boss checkpoint targets selector 6. The key map, lifecycle transport and RUN cache access were also corrected.",
-      "Status-Update-Log.md",
+      "Turn off randomizer",
+      "A vanilla game with an imported fighter, branded CHARSWAP'D, from the web or --no-randomizer.",
+      "Web-Patcher-and-Product.md",
       [
-        175,
-        179,
-        180,
-        181,
-        184
+        224,
+        226
       ]
     ],
     [
-      "XP and inventory",
-      "Removed stage XP caps in OFF mode, corrected Wind portraits and added debug starting keys.",
-      "XP-and-Progression.md",
+      "Minimap",
+      "An optional stage map under the health bars, drawn from each stage's geometry file.",
+      "Data-Structures-and-Encodings.md",
       [
-        174
+        232,
+        234
+      ]
+    ],
+    [
+      "Mana and HUD",
+      "Mana sparks become Ice-recharge upgrades with + marks; the box indicator reads BOX 1 2 3 4.",
+      "Native-HUD-and-UI.md",
+      [
+        230,
+        231
+      ]
+    ],
+    [
+      "Cryo Overdrive",
+      "A passive freeze power for every imported fighter. Proofs are Runtime-confirmed bounded; production runtime and the monk proof are Pending.",
+      "Player-Actions-and-Special-Moves.md",
+      [
+        240,
+        241
       ]
     ]
   ],
   "fighterUpdates": [
     [
-      "Sektor fighter swap",
-      "Production beta",
-      "Four specials and R4 power-tier integration in the bounded composition. Browser/CLI support is merged. Full-seed validation is pending.",
-      "MKT-to-MKMSZ-Compatibility-Layer.md",
+      "Sektor",
+      "Product beta",
+      "Rebuilt by SMRE from his description (proofs v01–v15 Runtime-confirmed bounded). The product ROM's runtime check is Pending.",
+      "Fighter-Recompiler-Status.md",
       [
-        193,
-        194,
-        195,
-        196
+        219
       ]
     ],
     [
-      "Recompiler milestones 1–3",
-      "Merged",
-      "Fighter descriptions, roster body decoding and move readings feed the host backend. Sektor’s pinned body reproduces byte for byte. Reptile’s forceball ran through the native enemy-projectile path on Sub-Zero in v06. Backend v07 reproduces it byte for byte.",
+      "Reptile",
+      "Product beta",
+      "Five specials and his body ship as a Fighter option; composition v03 Runtime-confirmed bounded.",
       "Fighter-Recompiler-Status.md",
       [
-        197,
-        198,
-        199,
-        200,
-        201,
-        202
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210
       ]
     ],
     [
-      "Reptile milestone 4",
-      "Bounded body proof",
-      "The owner accepted the v03 body. Combo and throw translation is in open PR #203 with manual testing pending. The specials and full fighter composition are still in progress.",
+      "Rayden",
+      "Product beta",
+      "Five specials including the Shocker grab; full-seed build v02 accepted by the owner.",
       "Fighter-Recompiler-Status.md",
       [
-        202,
-        203
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217
+      ]
+    ],
+    [
+      "Cyber Smoke",
+      "Product beta",
+      "Air Grab as a power, Invisibility, full throw and an outfit; composition v22 and randomizer-off v04 Runtime-confirmed bounded.",
+      "Fighter-Recompiler-Status.md",
+      [
+        223,
+        225,
+        226,
+        228,
+        236,
+        239
+      ]
+    ],
+    [
+      "Rope and ledge poses",
+      "Design approved",
+      "v20 design approved; ROM proof v01 Rejected, v02 untested, builds paused.",
+      "Fighter-Recompiler-Status.md",
+      [
+        241
       ]
     ]
   ],
   "reviewedPulls": {
     "randomizer": {
-      "first": 174,
-      "last": 203,
+      "first": 204,
+      "last": 241,
       "open": [
-        203
+        220
       ]
     },
     "ghidra": {
-      "first": 7,
-      "last": 13,
-      "closedUnmerged": [
-        7
+      "first": 14,
+      "last": 15,
+      "open": [
+        14
       ]
     }
-  }
+  },
+  "fighters": [
+    {
+      "id": "sub-zero",
+      "name": "Sub-Zero",
+      "status": "Stock fighter",
+      "tone": "#1b5f8c",
+      "feature": null,
+      "moves": [
+        "Ice Blast",
+        "Directional Ice",
+        "Air Ice Blast",
+        "Ice Shatter",
+        "Slide",
+        "Super Slide",
+        "Ice Clone",
+        "Freeze on Contact",
+        "Polar Blast"
+      ],
+      "build": "Stock fighter file 0x87",
+      "evidence": "Default fighter",
+      "note": "The stock hero. Powers unlock by XP tier, or arrive as shuffled Power Upgrade pickups.",
+      "source": "XP-and-Progression.md",
+      "prs": [],
+      "shortBuild": "Stock file 0x87",
+      "shortEvidence": "Default"
+    },
+    {
+      "id": "sektor",
+      "name": "Sektor",
+      "status": "Product beta",
+      "tone": "#8c1f1f",
+      "feature": "Sektor Fighter Swap",
+      "moves": [
+        "Teleport Uppercut (F,F+LK)",
+        "Straight Missile (F,F+LP)",
+        "Double Missile (B,B,F+LP)",
+        "Homing Missile (F,D,B+HP)",
+        "Slide / Super Slide",
+        "Cryo Overdrive"
+      ],
+      "build": "Described build fighters/sektor.json, written by SMRE",
+      "evidence": "SMRE proofs v01–v15 Runtime-confirmed bounded; product ROM Pending",
+      "note": "The first imported fighter, rebuilt by SMRE on 2026-11-27. The legacy build stays frozen.",
+      "source": "Fighter-Recompiler-Status.md",
+      "prs": [
+        219
+      ],
+      "shortBuild": "SMRE build",
+      "shortEvidence": "Product run Pending"
+    },
+    {
+      "id": "reptile",
+      "name": "Reptile",
+      "status": "Product beta",
+      "tone": "#2f7a2a",
+      "feature": "Reptile Fighter",
+      "moves": [
+        "Slow / Fast Forceball",
+        "Acid Spit",
+        "Reverse Elbow",
+        "Invisibility",
+        "Slide (his own)",
+        "Cryo Overdrive"
+      ],
+      "build": "Described build fighters/reptile.json",
+      "evidence": "Composition v03 Runtime-confirmed bounded",
+      "note": "Milestone 4. The outfit option recolours his greens.",
+      "source": "Fighter-Recompiler-Status.md",
+      "prs": [
+        209,
+        210
+      ],
+      "shortBuild": "SMRE build",
+      "shortEvidence": "Runtime bounded (v03)"
+    },
+    {
+      "id": "rayden",
+      "name": "Rayden",
+      "status": "Product beta",
+      "tone": "#3a3fa8",
+      "feature": "Rayden Fighter",
+      "moves": [
+        "Lightning",
+        "Reversed Lightning",
+        "Teleport",
+        "Torpedo",
+        "Shocker (grab)",
+        "Slide / Super Slide",
+        "Cryo Overdrive"
+      ],
+      "build": "Described build fighters/rayden.json, pattern merge 25",
+      "evidence": "Full-seed build v02 accepted by the owner",
+      "note": "Milestone 6. Unblockable grabs cost twice Ice Blast. Uses all 16 isolated sound chains.",
+      "source": "Fighter-Recompiler-Status.md",
+      "prs": [
+        216,
+        217
+      ],
+      "shortBuild": "SMRE build",
+      "shortEvidence": "Full seed accepted"
+    },
+    {
+      "id": "cyber-smoke",
+      "name": "Cyber Smoke",
+      "status": "Product beta",
+      "tone": "#5b6675",
+      "feature": "Cyber Smoke Fighter",
+      "moves": [
+        "Spear",
+        "Teleport Uppercut",
+        "Invisibility (4th power)",
+        "Air Grab (5th power)",
+        "Slide / Super Slide",
+        "Cryo Overdrive"
+      ],
+      "build": "Described build, stock-size file with pattern merge 65",
+      "evidence": "Composition v22 and randomizer-off v04 Runtime-confirmed bounded",
+      "note": "Ambient puffs, Air Grab gate and rope fixes are Runtime-confirmed bounded. Outfit on his plating since 2026-12-02.",
+      "source": "Fighter-Recompiler-Status.md",
+      "prs": [
+        225,
+        228,
+        236,
+        239
+      ],
+      "shortBuild": "SMRE build",
+      "shortEvidence": "Runtime bounded (v22)"
+    }
+  ]
 };

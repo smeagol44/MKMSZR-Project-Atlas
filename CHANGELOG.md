@@ -1,3 +1,18 @@
+## 2026-12-11 — Arcade Codex overhaul
+
+- Rebuilt every view in the "Arcade Codex" style the owner picked: dark full-width layout, sticky header with all eight views, global search across features, fighters, stages, MKT capabilities, Ghidra records, readiness findings, ROM/RDRAM records and patch sites, and a details drawer. Body text 15 px, 13 px minimum.
+- New Overview (1.0 meters, latest changes, fighter roster, four-column feature board) and a new Fighters view with move lists and milestones. Stages, MKT import, Ghidra, Readiness, ROM and RDRAM were redesigned to use the full width; the ROM and RDRAM pages are 5–8× shorter (ROM went from about 15,900 px to 2,000 px at 1440 wide).
+- Every view and selection has a link (`#view/item`); old `#features`, `#compat` and `#research` links redirect.
+- Replaced atlas.css, atlas-ui.js, research-ui.js, readiness-ui.js and mkt-compat-ui.js with codex.css and six codex-*.js modules. `validate-codex-ui.mjs` replaces `validate-mkt-ui.mjs` and renders every view against the data. Added a `fighters` roster list to project-data.js. No evidence labels or statuses changed.
+
+## 2026-12-10 — December research update (Randomizer #204–241, Ghidra #14–15)
+
+- Feature Board: 1.0 reached (owner, 2026-11-30). Added Reptile, Rayden and Cyber Smoke fighters, Turn Off Randomizer (CHARSWAP'D), Minimap, Mana Spark Upgrades, Debug: All Powers Unlocked, Cryo Overdrive, Rope & Ledge Poses, Hitlag & Cancel Engine and Enlarged Sound Bank. MKT Move Import Research became the Special Move Recompile Engine. Updated Sektor (built by SMRE), Randomizer HUD, the box indicator and the web patcher.
+- MKT Fighter Import: per-fighter progress, four new bounded milestones (Reptile v03, Sektor SMRE v15, Rayden v31, Cyber Smoke v22) and updated capability details; Victim reactions moved from missing to partial (reaction pool and grab rule).
+- ROM/RDRAM: minimap resident part, pack and RDRAM block; Mana counter and module (the counter takes the retired Rainbow wrapper slot); the imported-fighter tail grows to [0x01820000, 0x01880000). Added 18 guarded patch sites (production and proof).
+- Stages: Earth flying monks. Ghidra: three Earth flying-monk overlay functions (PR #15, pending maintainer import) and open PR #14. Readiness: six new named findings; no rating changes.
+- Pinned to MKMSZ-Randomizer `40963364ba6e` and MKMSZ-Ghidra `aaa499ccaf1d`.
+
 ## 2026-11-11 — Decomp Readiness review
 
 - Promoted five scoped units from partial to decomp-ready: animation dispatch, ordinary floor matching, the Water checkpoint write, AI FIFO enqueue and sizing, and the interrupt register contract. The 600-unit model now has 126 decomp-ready, 144 partial, and 330 largely unknown units.
